@@ -3832,14 +3832,20 @@
   "heading": "subsubsection",
   "doc": "Corollary 8.13 (textual long-branch zone), with the units",
   "file": [
-   "CodingLimit.lean"
+   "CodingLimit.lean",
+   "QuartetTie.lean"
   ],
   "decls": [
    "Stemma.CodingLimit.quartet_consistency",
    "Stemma.CodingLimit.quartet_false_selected",
    "Stemma.CodingLimit.mQ",
    "Stemma.CodingLimit.long_branch_consistent",
-   "Stemma.CodingLimit.long_branch_inconsistent"
+   "Stemma.CodingLimit.long_branch_inconsistent",
+   "Stemma.QuartetTie.symmetric_walk",
+   "Stemma.QuartetTie.quartet_tie",
+   "Stemma.QuartetTie.quartet_true_absent",
+   "Stemma.QuartetTie.quartet_tie_inconsistent",
+   "Stemma.QuartetTie.long_branch_tie"
   ],
   "blocks": [
    [
@@ -3872,6 +3878,36 @@
      "as_written": "long_branch_inconsistent",
      "keyword": "theorem",
      "source": "CodingLimit.lean"
+    },
+    {
+     "name": "Stemma.QuartetTie.symmetric_walk",
+     "as_written": "symmetric_walk",
+     "keyword": "theorem",
+     "source": "QuartetTie.lean"
+    },
+    {
+     "name": "Stemma.QuartetTie.quartet_tie",
+     "as_written": "quartet_tie",
+     "keyword": "theorem",
+     "source": "QuartetTie.lean"
+    },
+    {
+     "name": "Stemma.QuartetTie.quartet_true_absent",
+     "as_written": "quartet_true_absent",
+     "keyword": "theorem",
+     "source": "QuartetTie.lean"
+    },
+    {
+     "name": "Stemma.QuartetTie.quartet_tie_inconsistent",
+     "as_written": "quartet_tie_inconsistent",
+     "keyword": "theorem",
+     "source": "QuartetTie.lean"
+    },
+    {
+     "name": "Stemma.QuartetTie.long_branch_tie",
+     "as_written": "long_branch_tie",
+     "keyword": "theorem",
+     "source": "QuartetTie.lean"
     }
    ]
   ]

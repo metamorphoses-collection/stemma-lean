@@ -31,6 +31,7 @@ import StemmaLean.Polytomy
 import StemmaLean.PolytomyMix
 import StemmaLean.PolytomyNull
 import StemmaLean.Quartet
+import StemmaLean.QuartetTie
 import StemmaLean.Rival
 import StemmaLean.Rooted
 import StemmaLean.RootedConsistency
@@ -56,7 +57,7 @@ the report's encoding (Appendix B) that these statements use are pinned first, e
 equation proved by `rfl`; a structure appears as `#check`.  The statements are printed by Lean,
 never copied by hand.  The axiom audit (`scripts/Audit.lean`) covers this file.
 
-78 theorems restated, 56 definitions pinned, 4 `#check`.
+80 theorems restated, 56 definitions pinned, 4 `#check`.
 -/
 
 set_option linter.style.longLine false
@@ -1278,6 +1279,70 @@ theorem «Report.8.13».long_branch_inconsistent (r p₁ p₃ : ℝ) (hr0 : 0 �
                                 ∑ σ ∈ {s13}, ∑ u ∈ range L, Y σ u ω}ᶜ)
                 atTop (𝓝 0) :=
   @Stemma.CodingLimit.long_branch_inconsistent r p₁ p₃ hr0 hr hp₁ hp₁' hp₃ hp₃' h Ω _ μ _ Y
+
+open Stemma Stemma.QuartetTie MeasureTheory ProbabilityTheory Finset Filter
+    Topology Real Stemma.Splits Stemma.CodingLimit in
+/-- Corollary 8.13 (Textual long-branch zone): `Stemma.QuartetTie.quartet_tie_inconsistent`. -/
+theorem «Report.8.13».quartet_tie_inconsistent {Ω : Type u_1} [MeasurableSpace Ω] {μ : Measure Ω}
+  [IsProbabilityMeasure μ] (Y : Finset (Fin 4) → ℕ → Ω → ℝ) (τ : Finset (Fin 4))
+  (hτ : τ = s13 ∨ τ = s14) (hmeas : ∀ (σ : Finset (Fin 4)) (u : ℕ), Measurable (Y σ u))
+  (hval : ∀ (σ : Finset (Fin 4)) (u : ℕ) (ω : Ω), Y σ u ω = 0 ∨ Y σ u ω = 1)
+  (hexcl : ∀ (u : ℕ) (ω : Ω), Y s12 u ω * Y τ u ω = 0) (hind : iIndepFun (fun u ω σ ↦ Y σ u ω) μ)
+  (a : ℝ) (h12 : ∀ (u : ℕ), ∫ (x : Ω), Y s12 u x ∂μ = a)
+  (hτm : ∀ (u : ℕ), ∫ (x : Ω), Y τ u x ∂μ = a) :
+  (∀ c < 1 / 2,
+      ∀ᶠ (L : ℕ) in atTop,
+        c <
+          μ.real
+            {ω |
+              ∃ S,
+                IsSystem 3 S ∧
+                  S ≠ {s12} ∧
+                    ∑ σ ∈ {s12}, (∑ u ∈ range L, Y σ u ω) / ↑L ≤
+                      ∑ σ ∈ S, (∑ u ∈ range L, Y σ u ω) / ↑L}) ∧
+    ¬Tendsto
+        (fun L ↦
+          μ.real
+            {ω |
+              ∃ S,
+                IsSystem 3 S ∧
+                  S ≠ {s12} ∧
+                    ∑ σ ∈ {s12}, (∑ u ∈ range L, Y σ u ω) / ↑L ≤
+                      ∑ σ ∈ S, (∑ u ∈ range L, Y σ u ω) / ↑L})
+        atTop (𝓝 0) :=
+  @Stemma.QuartetTie.quartet_tie_inconsistent Ω _ μ _ Y τ hτ hmeas hval hexcl hind a h12 hτm
+
+open Stemma Stemma.QuartetTie MeasureTheory ProbabilityTheory Finset Filter
+    Topology Real Stemma.Splits Stemma.CodingLimit in
+/-- Corollary 8.13 (Textual long-branch zone): `Stemma.QuartetTie.long_branch_tie`. -/
+theorem «Report.8.13».long_branch_tie {Ω : Type u_1} [MeasurableSpace Ω] {μ : Measure Ω}
+  [IsProbabilityMeasure μ] (r p₁ p₃ : ℝ) (h : (1 - r) * p₁ * p₃ = r * (2 - p₁ - p₃))
+  (Y : Finset (Fin 4) → ℕ → Ω → ℝ) (hmeas : ∀ (σ : Finset (Fin 4)) (u : ℕ), Measurable (Y σ u))
+  (hval : ∀ (σ : Finset (Fin 4)) (u : ℕ) (ω : Ω), Y σ u ω = 0 ∨ Y σ u ω = 1)
+  (hexcl : ∀ (u : ℕ) (ω : Ω), Y s12 u ω * Y s13 u ω = 0)
+  (hind : iIndepFun (fun u ω σ ↦ Y σ u ω) μ)
+  (hmean : ∀ (σ : Finset (Fin 4)) (u : ℕ), ∫ (x : Ω), Y σ u x ∂μ = mQ r p₁ p₃ σ) :
+  (∀ c < 1 / 2,
+      ∀ᶠ (L : ℕ) in atTop,
+        c <
+          μ.real
+            {ω |
+              ∃ S,
+                IsSystem 3 S ∧
+                  S ≠ {s12} ∧
+                    ∑ σ ∈ {s12}, (∑ u ∈ range L, Y σ u ω) / ↑L ≤
+                      ∑ σ ∈ S, (∑ u ∈ range L, Y σ u ω) / ↑L}) ∧
+    ¬Tendsto
+        (fun L ↦
+          μ.real
+            {ω |
+              ∃ S,
+                IsSystem 3 S ∧
+                  S ≠ {s12} ∧
+                    ∑ σ ∈ {s12}, (∑ u ∈ range L, Y σ u ω) / ↑L ≤
+                      ∑ σ ∈ S, (∑ u ∈ range L, Y σ u ω) / ↑L})
+        atTop (𝓝 0) :=
+  @Stemma.QuartetTie.long_branch_tie Ω _ μ _ r p₁ p₃ h Y hmeas hval hexcl hind hmean
 
 /-! ## Theorem 8.14: At leading order, coincidence enters only the rooted coding (`thm:coding`) -/
 

@@ -1008,6 +1008,61 @@
   "keyword": "def",
   "file": "StemmaLean/Reduction.lean",
   "as_written": "IsMWIS"},
+ "Stemma.QuartetTie.symmetric_walk":
+ {"text":
+  "theorem symmetric_walk {Ω : Type u_2} [MeasurableSpace Ω] {μ : Measure Ω}\n  [IsProbabilityMeasure μ] (D : ℕ → Ω → ℝ) (hmeas : ∀ (u : ℕ), Measurable (D u))\n  (hind : iIndepFun D μ)\n  (hval : ∀ (u : ℕ) (ω : Ω), D u ω = -1 ∨ D u ω = 0 ∨ D u ω = 1) (a : ℝ)\n  (ha : 0 < a) (hp : ∀ (u : ℕ), μ.real {ω | D u ω = 1} = a)\n  (hm : ∀ (u : ℕ), μ.real {ω | D u ω = -1} = a) :\n  Tendsto (fun L ↦ μ.real {ω | ∑ u ∈ range L, D u ω < 0}) atTop (𝓝 (1 / 2)) ∧\n    Tendsto (fun L ↦ μ.real {ω | 0 < ∑ u ∈ range L, D u ω}) atTop (𝓝 (1 / 2))",
+  "name": "Stemma.QuartetTie.symmetric_walk",
+  "module": "StemmaLean.QuartetTie",
+  "line_start": 323,
+  "line_end": 345,
+  "kind": "theorem",
+  "keyword": "theorem",
+  "file": "StemmaLean/QuartetTie.lean",
+  "as_written": "symmetric_walk"},
+ "Stemma.QuartetTie.quartet_true_absent":
+ {"text":
+  "theorem quartet_true_absent {Ω : Type u_1} [MeasurableSpace Ω] {μ : Measure Ω}\n  [IsProbabilityMeasure μ] (Y : Finset (Fin 4) → ℕ → Ω → ℝ)\n  (hmeas : ∀ (u : ℕ), Measurable (Y s12 u))\n  (hval : ∀ (u : ℕ) (ω : Ω), Y s12 u ω = 0 ∨ Y s12 u ω = 1)\n  (h12 : ∀ (u : ℕ), ∫ (x : Ω), Y s12 u x ∂μ = 0) (L : ℕ) :\n  μ.real\n      {ω |\n        ∃ S,\n          IsSystem 3 S ∧\n            S ≠ {s12} ∧\n              ∑ σ ∈ {s12}, (∑ u ∈ range L, Y σ u ω) / ↑L ≤\n                ∑ σ ∈ S, (∑ u ∈ range L, Y σ u ω) / ↑L} =\n    1",
+  "name": "Stemma.QuartetTie.quartet_true_absent",
+  "module": "StemmaLean.QuartetTie",
+  "line_start": 454,
+  "line_end": 481,
+  "kind": "theorem",
+  "keyword": "theorem",
+  "file": "StemmaLean/QuartetTie.lean",
+  "as_written": "quartet_true_absent"},
+ "Stemma.QuartetTie.quartet_tie_inconsistent":
+ {"text":
+  "theorem quartet_tie_inconsistent {Ω : Type u_1} [MeasurableSpace Ω] {μ : Measure Ω}\n  [IsProbabilityMeasure μ] (Y : Finset (Fin 4) → ℕ → Ω → ℝ) (τ : Finset (Fin 4))\n  (hτ : τ = s13 ∨ τ = s14)\n  (hmeas : ∀ (σ : Finset (Fin 4)) (u : ℕ), Measurable (Y σ u))\n  (hval : ∀ (σ : Finset (Fin 4)) (u : ℕ) (ω : Ω), Y σ u ω = 0 ∨ Y σ u ω = 1)\n  (hexcl : ∀ (u : ℕ) (ω : Ω), Y s12 u ω * Y τ u ω = 0)\n  (hind : iIndepFun (fun u ω σ ↦ Y σ u ω) μ) (a : ℝ)\n  (h12 : ∀ (u : ℕ), ∫ (x : Ω), Y s12 u x ∂μ = a)\n  (hτm : ∀ (u : ℕ), ∫ (x : Ω), Y τ u x ∂μ = a) :\n  (∀ c < 1 / 2,\n      ∀ᶠ (L : ℕ) in atTop,\n        c <\n          μ.real\n            {ω |\n              ∃ S,\n                IsSystem 3 S ∧\n                  S ≠ {s12} ∧\n                    ∑ σ ∈ {s12}, (∑ u ∈ range L, Y σ u ω) / ↑L ≤\n                      ∑ σ ∈ S, (∑ u ∈ range L, Y σ u ω) / ↑L}) ∧\n    ¬Tendsto\n        (fun L ↦\n          μ.real\n            {ω |\n              ∃ S,\n                IsSystem 3 S ∧\n                  S ≠ {s12} ∧\n                    ∑ σ ∈ {s12}, (∑ u ∈ range L, Y σ u ω) / ↑L ≤\n                      ∑ σ ∈ S, (∑ u ∈ range L, Y σ u ω) / ↑L})\n        atTop (𝓝 0)",
+  "name": "Stemma.QuartetTie.quartet_tie_inconsistent",
+  "module": "StemmaLean.QuartetTie",
+  "line_start": 483,
+  "line_end": 511,
+  "kind": "theorem",
+  "keyword": "theorem",
+  "file": "StemmaLean/QuartetTie.lean",
+  "as_written": "quartet_tie_inconsistent"},
+ "Stemma.QuartetTie.quartet_tie":
+ {"text":
+  "theorem quartet_tie {Ω : Type u_1} [MeasurableSpace Ω] {μ : Measure Ω}\n  [IsProbabilityMeasure μ] (Y : Finset (Fin 4) → ℕ → Ω → ℝ) (τ : Finset (Fin 4))\n  (hτ : τ = s13 ∨ τ = s14)\n  (hmeas : ∀ (σ : Finset (Fin 4)) (u : ℕ), Measurable (Y σ u))\n  (hval : ∀ (σ : Finset (Fin 4)) (u : ℕ) (ω : Ω), Y σ u ω = 0 ∨ Y σ u ω = 1)\n  (hexcl : ∀ (u : ℕ) (ω : Ω), Y s12 u ω * Y τ u ω = 0)\n  (hind : iIndepFun (fun u ω σ ↦ Y σ u ω) μ) (a : ℝ) (ha : 0 < a)\n  (h12 : ∀ (u : ℕ), ∫ (x : Ω), Y s12 u x ∂μ = a)\n  (hτm : ∀ (u : ℕ), ∫ (x : Ω), Y τ u x ∂μ = a) :\n  Tendsto (fun L ↦ μ.real {ω | ∑ u ∈ range L, Y s12 u ω < ∑ u ∈ range L, Y τ u ω})\n      atTop (𝓝 (1 / 2)) ∧\n    ∀ c < 1 / 2,\n      ∀ᶠ (L : ℕ) in atTop,\n        c <\n          μ.real\n            {ω |\n              ∃ S,\n                IsSystem 3 S ∧\n                  S ≠ {s12} ∧\n                    ∑ σ ∈ {s12}, (∑ u ∈ range L, Y σ u ω) / ↑L ≤\n                      ∑ σ ∈ S, (∑ u ∈ range L, Y σ u ω) / ↑L}",
+  "name": "Stemma.QuartetTie.quartet_tie",
+  "module": "StemmaLean.QuartetTie",
+  "line_start": 432,
+  "line_end": 452,
+  "kind": "theorem",
+  "keyword": "theorem",
+  "file": "StemmaLean/QuartetTie.lean",
+  "as_written": "quartet_tie"},
+ "Stemma.QuartetTie.long_branch_tie":
+ {"text":
+  "theorem long_branch_tie {Ω : Type u_1} [MeasurableSpace Ω] {μ : Measure Ω}\n  [IsProbabilityMeasure μ] (r p₁ p₃ : ℝ) (h : (1 - r) * p₁ * p₃ = r * (2 - p₁ - p₃))\n  (Y : Finset (Fin 4) → ℕ → Ω → ℝ)\n  (hmeas : ∀ (σ : Finset (Fin 4)) (u : ℕ), Measurable (Y σ u))\n  (hval : ∀ (σ : Finset (Fin 4)) (u : ℕ) (ω : Ω), Y σ u ω = 0 ∨ Y σ u ω = 1)\n  (hexcl : ∀ (u : ℕ) (ω : Ω), Y s12 u ω * Y s13 u ω = 0)\n  (hind : iIndepFun (fun u ω σ ↦ Y σ u ω) μ)\n  (hmean : ∀ (σ : Finset (Fin 4)) (u : ℕ), ∫ (x : Ω), Y σ u x ∂μ = mQ r p₁ p₃ σ) :\n  (∀ c < 1 / 2,\n      ∀ᶠ (L : ℕ) in atTop,\n        c <\n          μ.real\n            {ω |\n              ∃ S,\n                IsSystem 3 S ∧\n                  S ≠ {s12} ∧\n                    ∑ σ ∈ {s12}, (∑ u ∈ range L, Y σ u ω) / ↑L ≤\n                      ∑ σ ∈ S, (∑ u ∈ range L, Y σ u ω) / ↑L}) ∧\n    ¬Tendsto\n        (fun L ↦\n          μ.real\n            {ω |\n              ∃ S,\n                IsSystem 3 S ∧\n                  S ≠ {s12} ∧\n                    ∑ σ ∈ {s12}, (∑ u ∈ range L, Y σ u ω) / ↑L ≤\n                      ∑ σ ∈ S, (∑ u ∈ range L, Y σ u ω) / ↑L})\n        atTop (𝓝 0)",
+  "name": "Stemma.QuartetTie.long_branch_tie",
+  "module": "StemmaLean.QuartetTie",
+  "line_start": 513,
+  "line_end": 538,
+  "kind": "theorem",
+  "keyword": "theorem",
+  "file": "StemmaLean/QuartetTie.lean",
+  "as_written": "long_branch_tie"},
  "Stemma.Quartet.unrooted_false":
  {"text":
   "theorem unrooted_false (r p₁ p₃ α : ℝ) :\n  suppA r p₁ p₃ α U13 =\n    p₁ * p₃ * ((1 - r) ^ 2 + 2 * α ^ 2 * r * (1 - α) * (1 - α * r))",

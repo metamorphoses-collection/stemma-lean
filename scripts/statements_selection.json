@@ -323,7 +323,9 @@
   "theorems": [
    "Stemma.Quartet.long_branch",
    "Stemma.CodingLimit.long_branch_consistent",
-   "Stemma.CodingLimit.long_branch_inconsistent"
+   "Stemma.CodingLimit.long_branch_inconsistent",
+   "Stemma.QuartetTie.quartet_tie_inconsistent",
+   "Stemma.QuartetTie.long_branch_tie"
   ]
  },
  {

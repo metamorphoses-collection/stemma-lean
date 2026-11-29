@@ -34,6 +34,7 @@ import StemmaLean.ClopperPearson
 import StemmaLean.Coding
 import StemmaLean.CodingGen
 import StemmaLean.CodingLimit
+import StemmaLean.QuartetTie
 import StemmaLean.Consistency
 import StemmaLean.Crossing
 import StemmaLean.Cutting
