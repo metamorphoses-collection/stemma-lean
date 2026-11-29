@@ -29,6 +29,7 @@ import StemmaLean.CuttingIllegible
 import StemmaLean.Polytomy
 import StemmaLean.FragmentaryUnits
 import StemmaLean.CodingLimit
+import StemmaLean.QuartetTie
 import StemmaLean.Mechanisms
 import StemmaLean.Attraction
 import StemmaLean.Alpha

@@ -243,7 +243,7 @@ theorem unrooted_false_selected (ρ a b α : ℝ) (ha : 0 < a) (hb : 0 < b) (h :
 
 The same argument for any expected supports with a strict order, applied to the quartet of
 `Quartet.lean` under the irreversible model, with `p₂ = p₄ = 0` and halves of equal rate `r`.  The
-tie `(1 - r) p₁ p₃ = r (2 - p₁ - p₃)` is not covered. -/
+tie `(1 - r) p₁ p₃ = r (2 - p₁ - p₃)` is proved in `QuartetTie.lean` (`long_branch_tie`). -/
 
 /-- Consistency for any unrooted expected supports on four witnesses with `m₁₂` the strict
 maximum and positive. -/
